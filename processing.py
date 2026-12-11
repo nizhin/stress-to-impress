@@ -8,7 +8,11 @@ from dataset import StressDataset
 
 QOL_DATA_PATH = Path('qol-1.1.0/data')
 
-stai_df = pd.read_csv(QOL_DATA_PATH / 'stai.csv', index_col=0)[['phase', 'score']]
+stai_df = (
+    pd.read_csv(QOL_DATA_PATH / 'stai.csv', index_col=0)
+    .query("incomplete_form == 0")
+    .loc[:, ['phase', 'score']]
+)
 
 partipants_df = (
     pd.read_csv(QOL_DATA_PATH / 'participants.csv', index_col=0)
