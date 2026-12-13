@@ -4,6 +4,8 @@ qol*/
 __pycache__/
 *.py[codz]
 *$py.class
+.DS_store
+.vector_cache/
 
 # C extensions
 *.so
