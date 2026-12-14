@@ -78,8 +78,8 @@ def run_ecg_classification(X_train, y_train, X_test, y_test):
             "Precision": precision_score(y_test, y_pred, zero_division=0),
             "Recall": recall_score(y_test, y_pred, zero_division=0),
             "F1": f1_score(y_test, y_pred, zero_division=0),
-            "ROC-AUC": roc_auc_score(y_test, y_prob),
-            "PR-AUC": average_precision_score(y_test, y_prob),
+            "AUROC": roc_auc_score(y_test, y_prob),
+            "AUPRC": average_precision_score(y_test, y_prob),
         })
 
     df_metrics = pd.DataFrame(metrics)
@@ -235,8 +235,8 @@ def main():
             'Precision': f'{np.mean(precs):.3f} ± {np.std(precs):.3f}',
             'Recall': f'{np.mean(recalls):.3f} ± {np.std(recalls):.3f}',
             'F1': f'{np.mean(f1s):.3f} ± {np.std(f1s):.3f}',
-            'ROC-AUC': f'{np.mean(aurocs):.3f} ± {np.std(aurocs):.3f}',
-            'PR-AUC': f'{np.mean(auprcs):.3f} ± {np.std(auprcs):.3f}',
+            'AUROC': f'{np.mean(aurocs):.3f} ± {np.std(aurocs):.3f}',
+            'AUPRC': f'{np.mean(auprcs):.3f} ± {np.std(auprcs):.3f}',
         }
         for name, (accs, precs, recalls, f1s, aurocs, auprcs) in results.items()
     }).T
